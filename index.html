@@ -11,6 +11,11 @@
 <meta name="theme-color" content="#0f9d76"><link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Bán hàng"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>
+window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
+va('beforeSend',e=>{try{if(localStorage.getItem('va-off'))return null}catch(x){}return e});
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
 <style>
 :root{--c:#0f9d76;--a:#ffb020;--bg:color-mix(in srgb,var(--c) 8%,#fcfafa);--ink:color-mix(in srgb,var(--c) 6%,#101814);--mu:color-mix(in srgb,var(--c) 8%,#666d67);--ln:color-mix(in srgb,var(--c) 8%,#ebeae8);--w:#fff;--rd:#d9382c;--sh:0 8px 28px rgba(10,60,45,.13);--g:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 72%,#0b1233));--fs:15px;--tap:40px;--btn:48px;--gw:150px;color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);background:var(--c)}
 html[data-z="1"]{--fs:17px;--tap:46px;--btn:54px;--gw:165px}
@@ -101,7 +106,7 @@ header{padding:8px 14px}#v-sell.on{grid-template-columns:1fr}#grid{padding-botto
 </section>
 <section class="v" id="v-prod"><div class="row" style="margin:0 0 10px"><input id="pq" type="search" placeholder="Tìm hàng hoá…"><button class="pri" style="flex:none" id="padd">+ Thêm</button></div><div class="card" id="plist"></div></section>
 <section class="v" id="v-rep"><div class="card"><div class="seg" id="rg"></div><div class="g2" style="margin-top:10px"><label>Chọn ngày<input type="date" id="rd"></label><label>Chọn tháng<input type="month" id="rm"></label></div></div><div class="card"><div class="st" id="stats"></div><div class="bars" id="bars" style="margin-top:12px"></div><p class="hint" id="bcap"></p></div><div class="card"><h3>Bán chạy</h3><div id="top"></div></div><div class="card"><h3>Đơn hàng</h3><div id="olist"></div></div></section>
-<section class="v" id="v-set"><div class="card" id="cfgc"></div><div class="card" id="uic"></div><div class="card" id="datac"></div><div class="card" id="aboutc"><details class="sec"><summary>Giới thiệu</summary><p class="hint" style="margin:-4px 0 8px">Hướng dẫn dùng công cụ này và mã nguồn mở (giấy phép MIT) trên GitHub.</p><div class="g2"><a class="ghost lk" href="https://github.com/quang06091988/congcubanhang#readme" target="_blank" rel="noopener">📖 Cách sử dụng</a><a class="ghost lk" href="https://github.com/quang06091988/congcubanhang" target="_blank" rel="noopener">💻 Mã nguồn mở</a></div></details></div></section>
+<section class="v" id="v-set"><div class="card" id="cfgc"></div><div class="card" id="uic"></div><div class="card" id="datac"></div><div class="card" id="aboutc"><details class="sec"><summary>Giới thiệu</summary><p class="hint" style="margin:-4px 0 8px">Hướng dẫn dùng công cụ này và mã nguồn mở (giấy phép MIT) trên GitHub.</p><div class="g2"><a class="ghost lk" href="https://github.com/quang06091988/congcubanhang#readme" target="_blank" rel="noopener">📖 Cách sử dụng</a><a class="ghost lk" href="https://github.com/quang06091988/congcubanhang" target="_blank" rel="noopener">💻 Mã nguồn mở</a></div><label class="ck" style="margin-top:12px"><input type="checkbox" id="vaoff"> Không đếm máy này</label><span class="hint">Lượt mở app được đếm ẩn danh bằng Vercel Web Analytics. Hàng hoá, giá, đơn không được gửi đi.</span></details></div></section>
 </main>
 <div id="bd"></div><button id="cbar"><span id="cn">0</span><span>Xem giỏ hàng</span><b id="cb">0đ</b></button><div id="fx"></div><div id="snk" hidden></div><div id="mo" hidden><div id="md" role="dialog" aria-modal="true"></div></div><div id="toast"></div><div id="rc"></div>
 <script>
@@ -387,6 +392,7 @@ $('#cbar').onclick=()=>sheet(true);$('#grab').onclick=()=>sheet(false);$('#back'
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const r=b.getBoundingClientRect(),u=document.createElement('u'),d=Math.max(r.width,r.height);u.className='rp';u.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(u);setTimeout(()=>u.remove(),500)});
 let IP=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();IP=e;$('#inst').hidden=false});
 $('#inst').onclick=async()=>{if(!IP)return;IP.prompt();await IP.userChoice;IP=null;$('#inst').hidden=true};
+{const c=$('#vaoff');try{c.checked=!!localStorage.getItem('va-off')}catch(e){}c.onchange=()=>{try{c.checked?localStorage.setItem('va-off','1'):localStorage.removeItem('va-off')}catch(e){c.checked=!c.checked}}}
 const net=()=>$('#off').hidden=navigator.onLine;addEventListener('online',net);addEventListener('offline',net);net();
 /* nhận gói được chia sẻ vào app (Android: Chia sẻ → chọn app) */
 function SHR(){if(!/[?&]shared=1/.test(location.search))return;history.replaceState(null,'',location.pathname);try{caches.open('share').then(c=>c.match('share-pkg').then(async r=>{if(!r)return;const t=await r.text();await c.delete('share-pkg');xOpen(t)}))}catch(e){}}

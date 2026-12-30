@@ -17,6 +17,8 @@ Công cụ bán hàng gọn nhẹ cho tạp hoá, quán cà phê và tiệm nh�
 5. Quay lại tab **Bán hàng** và bắt đầu bán.
 
 > Mọi dữ liệu nằm **trong trình duyệt của máy bạn đang dùng**, không gửi lên máy chủ nào. Vì vậy hãy sao lưu thường xuyên.
+>
+> Riêng lượt mở app được đếm ẩn danh bằng Vercel Web Analytics (không kèm hàng hoá, giá hay đơn). Muốn máy này không bị đếm: **Cài đặt → Giới thiệu → Không đếm máy này**.
 
 ## Cách dùng từng tab
 
